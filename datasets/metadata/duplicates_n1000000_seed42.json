@@ -1,0 +1,14 @@
+{
+  "name": "duplicates_n1000000_seed42",
+  "distribution": "duplicates",
+  "count": 1000000,
+  "key_type": "uint64",
+  "base_seed": 42,
+  "derived_seed": 2504435042427498975,
+  "parameters": {"distinct_values": 100},
+  "source": "synthetic",
+  "file": "duplicates/duplicates_n1000000_seed42.bin",
+  "fnv1a64": "1a3ff65fbdbf7458",
+  "generator_version": "1.0",
+  "compiler": "15.2.0"
+}

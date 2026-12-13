@@ -1,0 +1,14 @@
+{
+  "name": "nearly_sorted_n10000000_seed42",
+  "distribution": "nearly_sorted",
+  "count": 10000000,
+  "key_type": "uint64",
+  "base_seed": 42,
+  "derived_seed": 5311631273264914825,
+  "parameters": {"swap_fraction": 0.01},
+  "source": "synthetic",
+  "file": "nearly_sorted/nearly_sorted_n10000000_seed42.bin",
+  "fnv1a64": "5d0a91c109f69a43",
+  "generator_version": "1.0",
+  "compiler": "15.2.0"
+}

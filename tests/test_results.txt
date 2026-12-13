@@ -1,0 +1,26 @@
+PASS  baseline::sort: empty
+PASS  baseline::sort: one element
+PASS  baseline::sort: already sorted
+PASS  baseline::sort: reverse sorted
+PASS  baseline::sort: duplicate values
+PASS  baseline::sort: min and max keys
+PASS  baseline::sort: large uniform
+PASS  baseline::sort: large skewed
+PASS  baseline::sort: large nearly_sorted
+PASS  baseline::sort: large duplicates
+PASS  generator: same seed gives same data, uniform
+PASS  generator: different seed gives different data, uniform
+PASS  generator: same seed gives same data, skewed
+PASS  generator: different seed gives different data, skewed
+PASS  generator: same seed gives same data, nearly_sorted
+PASS  generator: different seed gives different data, nearly_sorted
+PASS  generator: same seed gives same data, duplicates
+PASS  generator: different seed gives different data, duplicates
+PASS  generator: skewed puts ~50% of keys below 2^60
+PASS  generator: nearly_sorted moves at most 2% of keys
+PASS  generator: duplicates has 100 distinct keys
+PASS  sosd: sample has requested size
+PASS  sosd: sample is shuffled
+PASS  sosd: keys come from the file, without replacement
+PASS  sosd: sampling is reproducible
+ALL TESTS PASSED (failures: 0)

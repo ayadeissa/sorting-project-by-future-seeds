@@ -1,0 +1,14 @@
+{
+  "name": "skewed_n10000000_seed42",
+  "distribution": "skewed",
+  "count": 10000000,
+  "key_type": "uint64",
+  "base_seed": 42,
+  "derived_seed": 16355985250623623625,
+  "parameters": {"formula": "floor(u^4 * 2^64)"},
+  "source": "synthetic",
+  "file": "skewed/skewed_n10000000_seed42.bin",
+  "fnv1a64": "c1f4fc3a0e24df43",
+  "generator_version": "1.0",
+  "compiler": "15.2.0"
+}

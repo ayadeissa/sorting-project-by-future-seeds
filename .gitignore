@@ -1,0 +1,4 @@
+build*/
+datasets/**/*.bin
+datasets/sosd/*uint64*
+datasets/sosd/*.zst

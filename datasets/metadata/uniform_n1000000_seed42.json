@@ -1,0 +1,14 @@
+{
+  "name": "uniform_n1000000_seed42",
+  "distribution": "uniform",
+  "count": 1000000,
+  "key_type": "uint64",
+  "base_seed": 42,
+  "derived_seed": 11247307241423994241,
+  "parameters": {},
+  "source": "synthetic",
+  "file": "uniform/uniform_n1000000_seed42.bin",
+  "fnv1a64": "bf511eda4eb671ad",
+  "generator_version": "1.0",
+  "compiler": "15.2.0"
+}
