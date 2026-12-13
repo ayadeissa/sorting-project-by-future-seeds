@@ -52,3 +52,13 @@ add_executable(radix_tests tests/radix_tests.cpp)
 target_link_libraries(radix_tests PRIVATE radix_sort)
 add_test(NAME radix_correctness COMMAND radix_tests)
 target_link_libraries(correctness_tests PRIVATE radix_sort)
+
+# --- Member 2: pdqsort ---
+add_library(pdqsort algorithms/pdqsort/pdqsort_wrapper.cpp)
+target_include_directories(pdqsort PUBLIC algorithms/pdqsort)
+target_include_directories(pdqsort PRIVATE algorithms/pdqsort/third_party/pdqsort)
+
+add_executable(pdqsort_tests tests/pdqsort_tests.cpp)
+target_link_libraries(pdqsort_tests PRIVATE pdqsort)
+add_test(NAME pdqsort_correctness COMMAND pdqsort_tests)
+target_link_libraries(correctness_tests PRIVATE pdqsort)

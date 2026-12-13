@@ -6,6 +6,7 @@
 #include "../algorithms/std_sort/std_sort.h"
 #include "../algorithms/ips4o/ips4o_wrapper.h"
 #include "../algorithms/radix/radix_sort.h"
+#include "../algorithms/pdqsort/pdqsort_wrapper.h"
 
 #include <limits>
 #include <set>
@@ -95,6 +96,7 @@ int main() {
     const std::vector<std::pair<std::string, Sorter>> sorters = {
         {"baseline::sort", &baseline::sort},
         {"radix::sort", &radix::sort},
+        {"pdq::sort", &pdq::sort},
         {"ips4o::sort", &ips4o::sort},
         {"ips4o::sort (4 threads)",
          [](std::vector<Key>& d, unsigned int) { ips4o::sort(d, 4); }},
