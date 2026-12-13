@@ -5,6 +5,7 @@
 #include "../datasets/generate_data.cpp"
 #include "../algorithms/std_sort/std_sort.h"
 #include "../algorithms/ips4o/ips4o_wrapper.h"
+#include "../algorithms/radix/radix_sort.h"
 
 #include <limits>
 #include <set>
@@ -93,6 +94,7 @@ void test_generator() {
 int main() {
     const std::vector<std::pair<std::string, Sorter>> sorters = {
         {"baseline::sort", &baseline::sort},
+        {"radix::sort", &radix::sort},
         {"ips4o::sort", &ips4o::sort},
         {"ips4o::sort (4 threads)",
          [](std::vector<Key>& d, unsigned int) { ips4o::sort(d, 4); }},

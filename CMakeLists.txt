@@ -43,3 +43,12 @@ target_compile_options(ips4o PRIVATE -pthread -mcx16)
 target_link_libraries(ips4o PUBLIC Threads::Threads tbb atomic)
 
 target_link_libraries(correctness_tests PRIVATE ips4o)
+
+# --- Member 1: Radix Sort ---
+add_library(radix_sort algorithms/radix/radix_sort.cpp)
+target_include_directories(radix_sort PUBLIC algorithms/radix)
+
+add_executable(radix_tests tests/radix_tests.cpp)
+target_link_libraries(radix_tests PRIVATE radix_sort)
+add_test(NAME radix_correctness COMMAND radix_tests)
+target_link_libraries(correctness_tests PRIVATE radix_sort)
