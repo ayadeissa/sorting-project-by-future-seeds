@@ -25,3 +25,21 @@ enable_testing()
 add_test(NAME correctness COMMAND correctness_tests)
 
 # Members 1, 2, 3 and 5: add your targets below.
+
+# --- IPS4o (Member 3) ---
+# The library is a git submodule pinned to one commit (see algorithms/ips4o/README.md).
+# After cloning, fetch it with: git submodule update --init
+if(NOT EXISTS ${CMAKE_SOURCE_DIR}/algorithms/ips4o/third_party/ips4o/include/ips4o.hpp)
+  message(FATAL_ERROR "IPS4o submodule is missing. Run: git submodule update --init")
+endif()
+
+find_package(Threads REQUIRED)
+
+add_library(ips4o algorithms/ips4o/ips4o_wrapper.cpp)
+target_include_directories(ips4o PUBLIC algorithms/ips4o)
+target_include_directories(ips4o PRIVATE algorithms/ips4o/third_party/ips4o/include)
+# -pthread also defines _REENTRANT, which enables the parallel IPS4o code.
+target_compile_options(ips4o PRIVATE -pthread -mcx16)
+target_link_libraries(ips4o PUBLIC Threads::Threads tbb atomic)
+
+target_link_libraries(correctness_tests PRIVATE ips4o)
