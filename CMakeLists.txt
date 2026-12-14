@@ -62,3 +62,22 @@ add_executable(pdqsort_tests tests/pdqsort_tests.cpp)
 target_link_libraries(pdqsort_tests PRIVATE pdqsort)
 add_test(NAME pdqsort_correctness COMMAND pdqsort_tests)
 target_link_libraries(correctness_tests PRIVATE pdqsort)
+
+# --- Member 5: Benchmark harness ---
+# Records the build settings inside the executable, so every result file says how it was built.
+execute_process(COMMAND git rev-parse --short HEAD
+                WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+                OUTPUT_VARIABLE BENCH_GIT_COMMIT
+                OUTPUT_STRIP_TRAILING_WHITESPACE
+                ERROR_QUIET)
+if(NOT BENCH_GIT_COMMIT)
+  set(BENCH_GIT_COMMIT "unknown")
+endif()
+
+add_executable(benchmark benchmarks/benchmark.cpp)
+target_include_directories(benchmark PRIVATE benchmarks)
+target_link_libraries(benchmark PRIVATE std_sort radix_sort pdqsort ips4o)
+target_compile_definitions(benchmark PRIVATE
+  BENCH_OPT_LEVEL="${CMAKE_BUILD_TYPE}"
+  BENCH_CXX_FLAGS="${CMAKE_CXX_FLAGS_${CMAKE_BUILD_TYPE}}"
+  BENCH_GIT_COMMIT="${BENCH_GIT_COMMIT}")
