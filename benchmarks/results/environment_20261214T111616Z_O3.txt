@@ -1,0 +1,17 @@
+experiment_id      : 20261214T111616Z_O3
+optimization level : O3
+compiler           : 15.2.0
+compile flags      : -O3 -DNDEBUG (C++ standard macro __cplusplus=201703)
+git commit         : a6ee2cc
+OS                 : Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+CPU                : Intel(R) Core(TM) 7 150U
+hardware threads   : 12
+RAM                :         7918348 kB
+caches (cpu0)      : L1 Data 48K; L1 Instruction 32K; L2 Unified 1280K; L3 Unified 12288K; 
+perf_event_paranoid: 2
+HW counters        : NOT available - perf_event_open failed: No such file or directory
+warm-up runs       : 2
+measured runs      : 7
+IPS4o thread counts: 1 2 4 8 
+quantile method    : linear interpolation (numpy default)
+NOTE               : running under WSL; hardware counters are usually unavailable there.

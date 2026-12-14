@@ -147,5 +147,7 @@ which metric. Do not mix hardware environments as if they were equivalent.
 - [x] `benchmarks/benchmark.cpp`
 - [x] `benchmarks/config.h`
 - [x] `benchmarks/README.md`
-- [ ] `benchmarks/results/raw_results.csv` contains only the header until the final
-      benchmark is run on the team's measurement machine (see "Build and run").
+- [x] `benchmarks/results/raw_results.csv`: 1470 valid measurements (5 distributions x
+      3 sizes x O2/O3, 7 repetitions per configuration). Measured on WSL2; the machine is
+      described in `results/environment_*.txt`. `cache_misses` and `branch_misses` are empty
+      because WSL2 provides no hardware counters.
