@@ -8,6 +8,46 @@ PASS  baseline::sort: large uniform
 PASS  baseline::sort: large skewed
 PASS  baseline::sort: large nearly_sorted
 PASS  baseline::sort: large duplicates
+PASS  radix::sort: empty
+PASS  radix::sort: one element
+PASS  radix::sort: already sorted
+PASS  radix::sort: reverse sorted
+PASS  radix::sort: duplicate values
+PASS  radix::sort: min and max keys
+PASS  radix::sort: large uniform
+PASS  radix::sort: large skewed
+PASS  radix::sort: large nearly_sorted
+PASS  radix::sort: large duplicates
+PASS  pdq::sort: empty
+PASS  pdq::sort: one element
+PASS  pdq::sort: already sorted
+PASS  pdq::sort: reverse sorted
+PASS  pdq::sort: duplicate values
+PASS  pdq::sort: min and max keys
+PASS  pdq::sort: large uniform
+PASS  pdq::sort: large skewed
+PASS  pdq::sort: large nearly_sorted
+PASS  pdq::sort: large duplicates
+PASS  ips4o::sort: empty
+PASS  ips4o::sort: one element
+PASS  ips4o::sort: already sorted
+PASS  ips4o::sort: reverse sorted
+PASS  ips4o::sort: duplicate values
+PASS  ips4o::sort: min and max keys
+PASS  ips4o::sort: large uniform
+PASS  ips4o::sort: large skewed
+PASS  ips4o::sort: large nearly_sorted
+PASS  ips4o::sort: large duplicates
+PASS  ips4o::sort (4 threads): empty
+PASS  ips4o::sort (4 threads): one element
+PASS  ips4o::sort (4 threads): already sorted
+PASS  ips4o::sort (4 threads): reverse sorted
+PASS  ips4o::sort (4 threads): duplicate values
+PASS  ips4o::sort (4 threads): min and max keys
+PASS  ips4o::sort (4 threads): large uniform
+PASS  ips4o::sort (4 threads): large skewed
+PASS  ips4o::sort (4 threads): large nearly_sorted
+PASS  ips4o::sort (4 threads): large duplicates
 PASS  generator: same seed gives same data, uniform
 PASS  generator: different seed gives different data, uniform
 PASS  generator: same seed gives same data, skewed
