@@ -59,6 +59,14 @@ cmake --build build-o2 -j
 ctest --test-dir build-o2      # use O3 the same way with build-o3
 ```
 
+## Test results
+
+| File | What it is |
+|---|---|
+| `tests/test_results.txt` | Output of the shared test `correctness_tests` (all sorters and the data generator) |
+| `tests/radix_test_results.txt` | Output of the extra Radix Sort tests (`radix_tests`) |
+| `algorithms/pdqsort/test_results.txt` | Output of the extra pdqsort tests (`pdqsort_tests`) |
+
 ## Datasets and benchmark
 
 ```bash
