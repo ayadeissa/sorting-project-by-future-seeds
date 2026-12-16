@@ -3,9 +3,11 @@
 An experimental comparison of four sorting algorithms on 64-bit integer keys:
 **Radix Sort**, **pdqsort**, **IPS4o** and **std::sort**.
 
-We measure runtime (median and IQR), memory, and thread scaling for IPS4o on
-five data distributions and three sizes. Cache misses and branch mispredictions
-are measured only where hardware counters are available (they are not on WSL2).
+We measure runtime (median and IQR), memory, and thread scaling for IPS4o
+across five data distributions and three sizes. Four distributions are
+synthetic; the fifth uses separately downloaded SOSD data.
+Cache misses and branch mispredictions are measured only where hardware counters
+are available (they are not on WSL2).
 No algorithm is assumed to be best in advance.
 
 ## Repository layout
@@ -16,7 +18,7 @@ No algorithm is assumed to be best in advance.
 | `datasets/` | Data generator, dataset metadata (seeds, checksums), SOSD instructions |
 | `benchmarks/` | Benchmark harness, helper script and raw/summary results |
 | `tests/` | Correctness tests and their results |
-| `analysis/`, `paper/`, `presentation/` | Statistical analysis, paper and slides (added later) |
+| `analysis/` | Statistical analysis and charts |
 
 ## Shared interface
 
@@ -51,21 +53,31 @@ If you already cloned without it: `git submodule update --init`.
 
 ## Build and test
 
-Two build folders, one per optimization level:
+Two separate build directories are used to compare O2 and O3 optimization levels.
+
+Configure and build O2:
 
 ```bash
 cmake -S . -B build-o2 -DCMAKE_BUILD_TYPE=O2
-cmake --build build-o2 -j
-ctest --test-dir build-o2      # use O3 the same way with build-o3
+cmake --build build-o2 --parallel 2
+ctest --test-dir build-o2 --output-on-failure
+```
+
+Configure and build O3:
+
+```bash
+cmake -S . -B build-o3 -DCMAKE_BUILD_TYPE=O3
+cmake --build build-o3 --parallel 2
+ctest --test-dir build-o3 --output-on-failure
 ```
 
 ## Test results
 
 | File | What it is |
 |---|---|
-| `tests/test_results.txt` | Output of the shared test `correctness_tests` (all sorters and the data generator) |
-| `tests/radix_test_results.txt` | Output of the extra Radix Sort tests (`radix_tests`) |
-| `algorithms/pdqsort/test_results.txt` | Output of the extra pdqsort tests (`pdqsort_tests`) |
+| `tests/test_results.txt` | Unified test suite output: general sorting, Radix-specific, pdqsort-specific, and dataset generator tests. |
+
+All tests must pass before running performance benchmarks.
 
 ## Datasets and benchmark
 

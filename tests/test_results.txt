@@ -1,66 +1,134 @@
-PASS  baseline::sort: empty
-PASS  baseline::sort: one element
-PASS  baseline::sort: already sorted
-PASS  baseline::sort: reverse sorted
-PASS  baseline::sort: duplicate values
-PASS  baseline::sort: min and max keys
-PASS  baseline::sort: large uniform
-PASS  baseline::sort: large skewed
-PASS  baseline::sort: large nearly_sorted
-PASS  baseline::sort: large duplicates
-PASS  radix::sort: empty
-PASS  radix::sort: one element
-PASS  radix::sort: already sorted
-PASS  radix::sort: reverse sorted
-PASS  radix::sort: duplicate values
-PASS  radix::sort: min and max keys
-PASS  radix::sort: large uniform
-PASS  radix::sort: large skewed
-PASS  radix::sort: large nearly_sorted
-PASS  radix::sort: large duplicates
-PASS  pdq::sort: empty
-PASS  pdq::sort: one element
-PASS  pdq::sort: already sorted
-PASS  pdq::sort: reverse sorted
-PASS  pdq::sort: duplicate values
-PASS  pdq::sort: min and max keys
-PASS  pdq::sort: large uniform
-PASS  pdq::sort: large skewed
-PASS  pdq::sort: large nearly_sorted
-PASS  pdq::sort: large duplicates
-PASS  ips4o::sort: empty
-PASS  ips4o::sort: one element
-PASS  ips4o::sort: already sorted
-PASS  ips4o::sort: reverse sorted
-PASS  ips4o::sort: duplicate values
-PASS  ips4o::sort: min and max keys
-PASS  ips4o::sort: large uniform
-PASS  ips4o::sort: large skewed
-PASS  ips4o::sort: large nearly_sorted
-PASS  ips4o::sort: large duplicates
-PASS  ips4o::sort (4 threads): empty
-PASS  ips4o::sort (4 threads): one element
-PASS  ips4o::sort (4 threads): already sorted
-PASS  ips4o::sort (4 threads): reverse sorted
-PASS  ips4o::sort (4 threads): duplicate values
-PASS  ips4o::sort (4 threads): min and max keys
-PASS  ips4o::sort (4 threads): large uniform
-PASS  ips4o::sort (4 threads): large skewed
-PASS  ips4o::sort (4 threads): large nearly_sorted
-PASS  ips4o::sort (4 threads): large duplicates
-PASS  generator: same seed gives same data, uniform
-PASS  generator: different seed gives different data, uniform
-PASS  generator: same seed gives same data, skewed
-PASS  generator: different seed gives different data, skewed
-PASS  generator: same seed gives same data, nearly_sorted
-PASS  generator: different seed gives different data, nearly_sorted
-PASS  generator: same seed gives same data, duplicates
-PASS  generator: different seed gives different data, duplicates
-PASS  generator: skewed puts ~50% of keys below 2^60
-PASS  generator: nearly_sorted moves at most 2% of keys
-PASS  generator: duplicates has 100 distinct keys
-PASS  sosd: sample has requested size
-PASS  sosd: sample is shuffled
-PASS  sosd: keys come from the file, without replacement
-PASS  sosd: sampling is reproducible
+===== GENERAL SORTING TESTS =====
+[PASS] baseline::sort: empty
+[PASS] baseline::sort: one element
+[PASS] baseline::sort: two sorted
+[PASS] baseline::sort: two reversed
+[PASS] baseline::sort: already sorted
+[PASS] baseline::sort: reverse sorted
+[PASS] baseline::sort: duplicate values
+[PASS] baseline::sort: min and max keys
+[PASS] baseline::sort: large uniform
+[PASS] baseline::sort: large skewed
+[PASS] baseline::sort: large nearly_sorted
+[PASS] baseline::sort: large duplicates
+[PASS] radix::sort: empty
+[PASS] radix::sort: one element
+[PASS] radix::sort: two sorted
+[PASS] radix::sort: two reversed
+[PASS] radix::sort: already sorted
+[PASS] radix::sort: reverse sorted
+[PASS] radix::sort: duplicate values
+[PASS] radix::sort: min and max keys
+[PASS] radix::sort: large uniform
+[PASS] radix::sort: large skewed
+[PASS] radix::sort: large nearly_sorted
+[PASS] radix::sort: large duplicates
+[PASS] pdq::sort: empty
+[PASS] pdq::sort: one element
+[PASS] pdq::sort: two sorted
+[PASS] pdq::sort: two reversed
+[PASS] pdq::sort: already sorted
+[PASS] pdq::sort: reverse sorted
+[PASS] pdq::sort: duplicate values
+[PASS] pdq::sort: min and max keys
+[PASS] pdq::sort: large uniform
+[PASS] pdq::sort: large skewed
+[PASS] pdq::sort: large nearly_sorted
+[PASS] pdq::sort: large duplicates
+[PASS] ips4o::sort: empty
+[PASS] ips4o::sort: one element
+[PASS] ips4o::sort: two sorted
+[PASS] ips4o::sort: two reversed
+[PASS] ips4o::sort: already sorted
+[PASS] ips4o::sort: reverse sorted
+[PASS] ips4o::sort: duplicate values
+[PASS] ips4o::sort: min and max keys
+[PASS] ips4o::sort: large uniform
+[PASS] ips4o::sort: large skewed
+[PASS] ips4o::sort: large nearly_sorted
+[PASS] ips4o::sort: large duplicates
+[PASS] ips4o::sort (4 threads): empty
+[PASS] ips4o::sort (4 threads): one element
+[PASS] ips4o::sort (4 threads): two sorted
+[PASS] ips4o::sort (4 threads): two reversed
+[PASS] ips4o::sort (4 threads): already sorted
+[PASS] ips4o::sort (4 threads): reverse sorted
+[PASS] ips4o::sort (4 threads): duplicate values
+[PASS] ips4o::sort (4 threads): min and max keys
+[PASS] ips4o::sort (4 threads): large uniform
+[PASS] ips4o::sort (4 threads): large skewed
+[PASS] ips4o::sort (4 threads): large nearly_sorted
+[PASS] ips4o::sort (4 threads): large duplicates
+
+===== RADIX-SPECIFIC TESTS =====
+[PASS] radix: all equal (n=5000)
+[PASS] radix: already sorted (n=10000)
+[PASS] radix: reverse sorted (n=10000)
+[PASS] radix: 10 distinct values (n=50000)
+[PASS] radix: extreme values (n=10)
+[PASS] radix: only highest byte differs (n=300)
+[PASS] radix: only lowest byte differs (n=256)
+[PASS] radix: small values below 65536 (n=20000)
+[PASS] radix: random uint64 (n=3)
+[PASS] radix: random uint64 (n=17)
+[PASS] radix: random uint64 (n=255)
+[PASS] radix: random uint64 (n=256)
+[PASS] radix: random uint64 (n=257)
+[PASS] radix: random uint64 (n=1000)
+[PASS] radix: random uint64 (n=100000)
+[PASS] radix: large random 5M (n=5000000)
+[PASS] radix: num_threads parameter is ignored
+
+===== PDQSORT-SPECIFIC TESTS =====
+[PASS] pdqsort: two equal (n=2)
+[PASS] pdqsort: 3-element permutation #1 (n=3)
+[PASS] pdqsort: 3-element permutation #2 (n=3)
+[PASS] pdqsort: 3-element permutation #3 (n=3)
+[PASS] pdqsort: 3-element permutation #4 (n=3)
+[PASS] pdqsort: 3-element permutation #5 (n=3)
+[PASS] pdqsort: 3-element permutation #6 (n=3)
+[PASS] pdqsort: threshold boundary random (n=23)
+[PASS] pdqsort: threshold boundary random (n=24)
+[PASS] pdqsort: threshold boundary random (n=25)
+[PASS] pdqsort: threshold boundary random (n=63)
+[PASS] pdqsort: threshold boundary random (n=64)
+[PASS] pdqsort: threshold boundary random (n=65)
+[PASS] pdqsort: threshold boundary random (n=127)
+[PASS] pdqsort: threshold boundary random (n=128)
+[PASS] pdqsort: threshold boundary random (n=129)
+[PASS] pdqsort: threshold boundary random (n=256)
+[PASS] pdqsort: threshold boundary random (n=1000)
+[PASS] pdqsort: already sorted (n=100000)
+[PASS] pdqsort: reverse sorted (n=100000)
+[PASS] pdqsort: one element out of place at end (n=100000)
+[PASS] pdqsort: one element out of place at start (n=100000)
+[PASS] pdqsort: all equal (n=50000)
+[PASS] pdqsort: binary keys (n=50000)
+[PASS] pdqsort: heavy duplicates (n=50000)
+[PASS] pdqsort: organ-pipe pattern (n=50000)
+[PASS] pdqsort: sawtooth pattern (n=50000)
+[PASS] pdqsort: median-of-3 killer pattern (n=50000)
+[PASS] pdqsort: extreme uint64 boundary values (n=14)
+[PASS] pdqsort: alternating minimum and maximum (n=10000)
+[PASS] pdqsort: large random uint64 5M (n=5000000)
+[PASS] pdqsort: num_threads parameter is ignored
+
+===== DATASET GENERATOR TESTS =====
+[PASS] generator: same seed, uniform
+[PASS] generator: different seed, uniform
+[PASS] generator: same seed, skewed
+[PASS] generator: different seed, skewed
+[PASS] generator: same seed, nearly_sorted
+[PASS] generator: different seed, nearly_sorted
+[PASS] generator: same seed, duplicates
+[PASS] generator: different seed, duplicates
+[PASS] generator: skewed distribution
+[PASS] generator: nearly_sorted moves at most 2%
+[PASS] generator: exactly 100 distinct keys
+[PASS] sosd: requested sample size
+[PASS] sosd: sample is shuffled
+[PASS] sosd: unique keys from source
+[PASS] sosd: reproducible sampling
+
+========================================
 ALL TESTS PASSED (failures: 0)
