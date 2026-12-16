@@ -20,8 +20,6 @@ for opt in O2 O3; do
 
     echo "== correctness tests ($opt) =="
     "./$dir/correctness_tests" | tail -n 1      # must say: ALL TESTS PASSED
-    "./$dir/radix_tests" | tail -n 1
-    "./$dir/pdqsort_tests" | tail -n 1
 
     if ! ls datasets/uniform/*.bin >/dev/null 2>&1; then
         echo "== generating synthetic datasets =="

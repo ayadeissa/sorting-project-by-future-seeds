@@ -1,61 +1,124 @@
 # Sorting in Practice
+### A Comparative Performance Evaluation of Sorting Algorithms
 
-An experimental comparison of four sorting algorithms on 64-bit integer keys:
-**Radix Sort**, **pdqsort**, **IPS4o** and **std::sort**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-C%2B%2B17-blue?style=for-the-badge&logo=cplusplus" alt="C++17">
+  <img src="https://img.shields.io/badge/Build-CMake-064F8C?style=for-the-badge&logo=cmake" alt="CMake">
+  <img src="https://img.shields.io/badge/Platform-Linux-orange?style=for-the-badge&logo=linux" alt="Linux">
+</p>
 
-We measure runtime (median and IQR), memory, and thread scaling for IPS4o
-across five data distributions and three sizes. Four distributions are
-synthetic; the fifth uses separately downloaded SOSD data.
-Cache misses and branch mispredictions are measured only where hardware counters
-are available (they are not on WSL2).
-No algorithm is assumed to be best in advance.
+## Overview
 
-## Repository layout
+**Sorting in Practice** is an experimental study comparing four sorting algorithms for 64-bit integer keys:
 
-| Folder | Content |
-|---|---|
-| `algorithms/radix`, `pdqsort`, `ips4o`, `std_sort` | The four sorters, each with a wrapper and a README |
-| `datasets/` | Data generator, dataset metadata (seeds, checksums), SOSD instructions |
-| `benchmarks/` | Benchmark harness, helper script and raw/summary results |
-| `tests/` | Correctness tests and their results |
-| `analysis/` | Statistical analysis and charts |
+- **Radix Sort**
+- **pdqsort**
+- **IPS4o**
+- **std::sort**
 
-## Shared interface
+The project evaluates their performance across different input distributions and dataset sizes, focusing on runtime, memory usage, and IPS4o thread scalability.
 
-All sorters sort the same key type through the same function:
+The experiments use five data distributions across three dataset sizes. Four distributions are synthetic, while the fifth uses separately downloaded SOSD data.
+
+The goal is to understand how sorting algorithms behave under different workloads rather than assuming that one algorithm is always the fastest.
+
+## Project Objectives
+
+- Implement and integrate four sorting algorithms using a shared interface.
+- Verify correctness using a unified test suite.
+- Compare performance across different data distributions and input sizes.
+- Measure runtime using median and interquartile range (IQR).
+- Investigate memory usage and IPS4o thread scaling.
+- Analyze and visualize experimental results.
+
+## Algorithms Compared
+
+| Algorithm | Description | Execution |
+|---|---|---|
+| Radix Sort | Non-comparison-based integer sorting using digit distribution | Sequential |
+| pdqsort | Pattern-defeating quicksort | Sequential |
+| IPS4o | In-place parallel super scalar sample sort | Parallel |
+| std::sort | Standard C++ sorting implementation used as the baseline | Sequential |
+
+### Shared Interface
+
+All algorithms use the same key type and function interface:
 
 ```cpp
 using Key = std::uint64_t;
 void sort(std::vector<Key>& data, unsigned int num_threads);
 ```
 
-Namespaces: `radix::sort`, `pdq::sort`, `ips4o::sort`, `baseline::sort`.
-Only IPS4o uses `num_threads`; the others are sequential and ignore it.
+Namespaces:
+- `radix::sort`
+- `pdq::sort`
+- `ips4o::sort`
+- `baseline::sort`
+
+Only IPS4o uses the `num_threads` parameter. The other algorithms are sequential and ignore it.
+
+## Experimental Methodology
+
+The evaluation follows a consistent workflow:
+
+1. **Dataset Generation:** Prepare datasets with different distributions and sizes.
+2. **Correctness Testing:** Verify that each algorithm produces correctly sorted output.
+3. **Benchmarking:** Measure runtime and other available performance metrics.
+4. **Performance Comparison:** Compare algorithms across experimental configurations.
+5. **Statistical Analysis:** Analyze measurements and visualize the results.
+
+### Performance Metrics
+
+- Runtime: median and interquartile range (IQR).
+- Memory usage.
+- IPS4o thread scaling.
+- Cache misses and branch mispredictions, where hardware counters are available.
+
+> Hardware performance counter availability depends on the host environment and WSL2 configuration.
+
+## Repository Structure
+
+| Directory | Description |
+|---|---|
+| `algorithms/` | Implementations and wrappers for the four sorting algorithms |
+| `datasets/` | Dataset generator, metadata, and SOSD instructions |
+| `benchmarks/` | Benchmark harness, scripts, and raw and summary results |
+| `tests/` | Unified correctness tests and test results |
+| `analysis/` | Statistical analysis and visualization charts |
 
 ## Requirements
 
-Ubuntu/Linux, a C++17 compiler (g++), CMake 3.16 or newer, Git and Intel TBB
-(needed to build IPS4o):
+- Ubuntu/Linux
+- C++17 compatible compiler (g++)
+- CMake 3.16 or newer
+- Git
+- Intel TBB (required by IPS4o)
+
+Install the required packages:
 
 ```bash
+sudo apt update
 sudo apt install build-essential cmake git libtbb-dev
 ```
 
-## Get the code
+## Getting Started
 
-IPS4o is a git submodule, so clone with submodules:
+Clone the repository with its IPS4o submodule:
 
 ```bash
 git clone --recurse-submodules https://github.com/ayadeissa/sorting-project-by-future-seeds.git
+cd sorting-project-by-future-seeds
 ```
 
-If you already cloned without it: `git submodule update --init`.
+If the repository was cloned without submodules:
 
-## Build and test
+```bash
+git submodule update --init
+```
 
-Two separate build directories are used to compare O2 and O3 optimization levels.
+## Build and Test
 
-Configure and build O2:
+### Build with O2
 
 ```bash
 cmake -S . -B build-o2 -DCMAKE_BUILD_TYPE=O2
@@ -63,7 +126,7 @@ cmake --build build-o2 --parallel 2
 ctest --test-dir build-o2 --output-on-failure
 ```
 
-Configure and build O3:
+### Build with O3
 
 ```bash
 cmake -S . -B build-o3 -DCMAKE_BUILD_TYPE=O3
@@ -71,34 +134,63 @@ cmake --build build-o3 --parallel 2
 ctest --test-dir build-o3 --output-on-failure
 ```
 
-## Test results
+The unified correctness test suite checks all integrated sorting algorithms against the expected sorted output.
 
-| File | What it is |
-|---|---|
-| `tests/test_results.txt` | Unified test suite output: general sorting, Radix-specific, pdqsort-specific, and dataset generator tests. |
+Test results are recorded in `tests/test_results.txt`.
 
-All tests must pass before running performance benchmarks.
+## Datasets and Benchmarking
 
-## Datasets and benchmark
+Generate the synthetic datasets:
 
 ```bash
-./build-o2/generate_data --all     # about 355 MB, not committed to Git
-./benchmarks/run_all.sh            # builds O2 and O3, runs tests and the benchmark
+./build-o2/generate_data --all
 ```
 
-SOSD keys must be downloaded separately; see `datasets/README.md`.
-Details of the measurement method are in `benchmarks/README.md`.
-`run_all.sh` appends to `benchmarks/results/*.csv`; delete them first for a fresh run.
+Run the benchmark suite:
 
-## Third-party code
+```bash
+./benchmarks/run_all.sh
+```
+
+The generator prepares datasets with different input distributions and sizes. The SOSD dataset is downloaded separately; see `datasets/README.md` for instructions.
+
+For benchmark configuration, execution details, and output formats, see `benchmarks/README.md`.
+
+Benchmark results are stored under `benchmarks/results/`.
+
+## Results and Analysis
+
+The project organizes its outputs into three main areas:
+
+- `benchmarks/results/`: Raw benchmark measurements and summary results.
+- `analysis/`: Statistical analysis, comparisons, and generated charts.
+- `tests/test_results.txt`: Output from the unified correctness tests.
+
+Performance results should be interpreted in the context of the experimental environment and hardware configuration.
+
+## Team and Contributions
+
+| Member | Contribution |
+|---|---|
+| Ahmed Khaled Gomaa | Radix Sort implementation |
+| Hatem Mostafa Hatem | pdqsort integration and implementation |
+| Mostafa Ragab Abdelwahab | IPS4o integration and wrapper |
+| Eyad Ahmed Farouk | std::sort baseline, dataset generator, and correctness tests |
+| Gamal Ekramy Mohamed | Benchmarking and performance measurement |
+| Mohamed Ahmed Abdellah | Statistical analysis and data visualization |
+| John Girgis Wanees | Research paper preparation and writing |
+
+## Third-Party Libraries
 
 | Library | How it is included | Pinned version |
 |---|---|---|
-| IPS4o (https://github.com/ips4o/ips4o) | git submodule | commit `1ceaeda624fb098b0be499a26412af1654cdc8e6` |
-| pdqsort (https://github.com/orlp/pdqsort) | single header copied into `algorithms/pdqsort/third_party/pdqsort` (license included) | commit `b1ef26a55cdb60d236a5cb199c4234c704f46726` |
-
+| [IPS4o](https://github.com/ips4o/ips4o) | Git submodule | `1ceaeda624fb098b0be499a26412af1654cdc8e6` |
+| [pdqsort](https://github.com/orlp/pdqsort) | Single header in `algorithms/pdqsort/third_party/pdqsort` (license included) | `b1ef26a55cdb60d236a5cb199c4234c704f46726` |
 ## Limitations
 
-- The committed results were measured on one machine under WSL2, so cache misses
-  and branch mispredictions are not available (those columns are empty).
-- Results from different machines must not be compared as if they were equivalent.
+- The committed benchmark results were collected on a single machine running under WSL2.
+- Results may differ across machines due to hardware, compiler, and system configuration.
+
+## Repository
+
+[View the project on GitHub](https://github.com/ayadeissa/sorting-project-by-future-seeds)
